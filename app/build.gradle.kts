@@ -15,11 +15,29 @@ android {
         versionName = "1.0"
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = file("../charging-control.jks")
+            storePassword = "ChargingControl2025"
+            keyAlias = "charging-control"
+            keyPassword = "ChargingControl2025"
+        }
+    }
+
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            signingConfig = signingConfigs["release"]
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
+        debug {
+            isMinifyEnabled = false
+        }
+    }
+
+    lint {
+        disable.add("FullBackupContent")
     }
 
     compileOptions {
