@@ -77,7 +77,7 @@ object RootUtils {
     }
     
     /**
-     * Parse current charging mode from dumpsys output
+     * Parse charging mode from dumpsys output
      */
     fun parseChargingMode(output: String): Int {
         // Parse "Mode: X" from dumpsys output
@@ -86,18 +86,6 @@ object RootUtils {
             val modeStr = line.substringAfter("Mode:").trim()
             modeStr.toIntOrNull() ?: 1
         } ?: 1 // Default to automatic if not found
-    }
-    
-    /**
-     * Parse charging limit from dumpsys output
-     */
-    fun parseChargingLimit(output: String): Int {
-        // Parse "Limit: X" from dumpsys output
-        val limitLine = output.lines().find { it.trim().startsWith("Limit:") }
-        return limitLine?.let { line ->
-            val limitStr = line.substringAfter("Limit:").trim()
-            limitStr.toIntOrNull() ?: 85
-        } ?: 85 // Default to 85% if not found
     }
     
     sealed class Result {
